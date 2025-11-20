@@ -1,0 +1,37 @@
+﻿@model Person
+<tr>
+    <td>@Model.FirstName</td>
+    <td>@Model.LastName</td>
+    <td>
+        @if (!string.IsNullOrWhiteSpace(Model.Email))
+        {
+            <a href="mailto:@Model.Email">@Model.Email</a>
+        }
+        else
+        {
+            @:No Email
+        }
+    </td>
+    <td>
+        @if (Model.Function is not null)
+        {
+            @: @Model.Function.Name
+        }
+        else
+        {
+            @: No Function
+        }
+    </td>
+    <td>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-secondary">Edit</a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>
+        <button type="button"
+                class="btn btn-danger"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteModal"
+                data-id="@Model.Id"
+                data-type="delete">
+            Delete with modal
+        </button>
+    </td>
+</tr>

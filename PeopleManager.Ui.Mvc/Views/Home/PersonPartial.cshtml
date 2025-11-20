@@ -1,0 +1,16 @@
+﻿@model Person
+
+<div class="card text-center">
+    <div class="card-header">
+        <h1>@Model.FirstName</h1>
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">@Model.FirstName @Model.LastName</h5>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(Model.Email))
+    {
+        <div class="card-footer">
+            <a href="mailto:@Model.Email">@Model.Email</a>
+        </div>
+    }
+</div>

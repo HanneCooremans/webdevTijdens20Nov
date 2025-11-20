@@ -1,0 +1,21 @@
+﻿@model IList<Person>
+@{
+    ViewData["Title"] = "Home Page";
+    var employeeOfTheMonth = Model.FirstOrDefault();
+}
+
+@if (employeeOfTheMonth is not null)
+{
+    <h2>Employee of the month</h2>
+    <partial name="PersonPartial" model="employeeOfTheMonth"/>
+}
+
+<h2>Employees</h2>
+<div class="row">
+    @foreach (var person in Model)
+    {
+        <div class="col-4 p-4">
+            <partial name="PersonPartial" model="person" />
+        </div>
+    }
+</div>

@@ -1,0 +1,17 @@
+﻿@model Function
+<tr>
+    <td>@Model.Name</td>
+    <td>@Model.People.Count</td>
+    <td>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-secondary">Edit</a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>
+        <button type="button" 
+                class="btn btn-danger" 
+                data-bs-toggle="modal" 
+                data-bs-target="#deleteModal"
+                data-id="@Model.Id"
+                data-type="delete">
+            Delete with modal
+        </button>
+    </td>
+</tr>
